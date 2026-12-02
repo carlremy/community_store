@@ -23,31 +23,31 @@ if ($cartMode) {
         <?php
         if (isset($actiondata) and !empty($actiondata)) { ?>
             <?php if($actiondata['action'] == 'add' && $actiondata['added'] > 0 && empty($actiondata['error'])) { ?>
-                <p class="alert alert-success"><?= t(
+                <p class="alert alert-success" role="status"><?= t(
                         '%s has been added to your cart',
                         '<strong>' . h($csm->t($actiondata['product']['pName'], 'productName',  $actiondata['product']['pID'])) . '</strong>'
                     );?></p>
             <?php } ?>
 
             <?php if( $actiondata['action'] =='update') { ?>
-                <p class="alert alert-success"><?= t('Your cart has been updated');?></p>
+                <p class="alert alert-success" role="status"><?= t('Your cart has been updated');?></p>
             <?php } ?>
 
             <?php if($actiondata['action'] == 'clear') { ?>
-                <p class="alert alert-warning"><?= t('Your cart has been cleared');?></p>
+                <p class="alert alert-warning" role="status"><?= t('Your cart has been cleared');?></p>
             <?php } ?>
 
             <?php if($actiondata['action'] == 'remove') { ?>
-                <p class="alert alert-warning"><?= t('Item removed');?></p>
+                <p class="alert alert-warning" role="status"><?= t('Item removed');?></p>
             <?php } ?>
 
             <?php if(isset($actiondata['quantity']) && ($actiondata['quantity'] != $actiondata['added']) && empty($actiondata['error'])) { ?>
-                <p class="alert alert-warning"><?= t('Due to stock levels your quantity has been limited');?></p>
+                <p class="alert alert-warning" role="status"><?= t('Due to stock levels your quantity has been limited');?></p>
             <?php } ?>
 
             <?php if(!empty($actiondata['error'])) {
                 ?>
-                <p class="alert alert-warning">
+                <p class="alert alert-warning" role="status">
                     <?php
                     if ($actiondata['errorMsg']){
                         echo h($actiondata['errorMsg']);
@@ -246,7 +246,7 @@ if ($cartMode) {
                 <span class="store-cart-grand-total-value"><?=Price::format($total)?></span>
             </p>
         <?php } else { ?>
-            <p class="alert alert-info"><?= t('Your cart is empty'); ?></p>
+            <p class="alert alert-info" role="status"><?= t('Your cart is empty'); ?></p>
         <?php } ?>
 
         <div class="store-cart-page-cart-links mt-3 pt-1">
