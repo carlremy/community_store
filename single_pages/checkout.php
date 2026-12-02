@@ -23,7 +23,7 @@ $csm = $app->make('cs/helper/multilingual');
         <div class="store-checkout-form-shell col-md-8 clearfix mb-4">
 
             <?php if (isset($paymentErrors) && $paymentErrors) { ?>
-                <p class="alert alert-danger text-center"><strong><?= h($paymentErrors); ?></strong></p>
+                <p class="alert alert-danger text-center" role="alert"><strong><?= h($paymentErrors); ?></strong></p>
             <?php } ?>
 
             <?php
