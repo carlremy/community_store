@@ -17,28 +17,28 @@ $csm = $app->make('cs/helper/multilingual');
         switch (isset($actiondata['action']) ? $actiondata['action'] : '') {
             case 'update':
                 ?>
-                <p class="alert alert-success"><?= t('Your cart has been updated') ?></p>
+                <p class="alert alert-success" role="status"><?= t('Your cart has been updated') ?></p>
                 <?php
                 break;
             case 'changed':
                 ?>
-                <p class="alert alert-success"><?= t('Your cart has been updated due to changes in stock levels') ?></p>
+                <p class="alert alert-success"role="status"><?= t('Your cart has been updated due to changes in stock levels') ?></p>
                 <?php
                 break;
             case 'clear':
                 ?>
-                <p class="alert alert-warning"><?= t('Your cart has been cleared') ?></p>
+                <p class="alert alert-warning" role="status"><?= t('Your cart has been cleared') ?></p>
                 <?php
                 break;
             case 'remove':
                 ?>
-                <p class="alert alert-warning"><?= t('Item removed') ?></p>
+                <p class="alert alert-warning" role="status"><?= t('Item removed') ?></p>
                 <?php
                 break;
         }
         if (array_key_exists('quantity', $actiondata) && array_key_exists('added', $actiondata) && $actiondata['quantity'] != $actiondata['added']) {
             ?>
-            <p class="alert alert-warning"><?= t('Due to stock levels your quantity has been limited') ?></p>
+            <p class="alert alert-warning" role="status"><?= t('Due to stock levels your quantity has been limited') ?></p>
             <?php
         }
     }
@@ -286,7 +286,7 @@ $csm = $app->make('cs/helper/multilingual');
                href="<?= Url::to($langpath . '/checkout') ?>"><?= t('Checkout') ?></a>
         </div>
     <?php } else { ?>
-        <p class="alert alert-info"><?= t('Your cart is empty'); ?></p>
+        <p class="alert alert-info" role="status"><?= t('Your cart is empty'); ?></p>
     <?php } ?>
 
 </div>
